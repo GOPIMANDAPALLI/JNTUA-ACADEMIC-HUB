@@ -185,7 +185,9 @@ const HEADERS = [
 
     'Phone',
 
-    'Password'
+    'Password',
+ 
+    'Designation'
 
 ];
 
@@ -322,7 +324,9 @@ async function addUserToExcel(user) {
 
         user.phone || '',
 
-        user.password || ''
+        user.password || '',
+
+        user.Designation || ''
 
     ]);
 
@@ -416,7 +420,10 @@ async function saveUserToSupabase(user) {
                 user.collegeName || '',
 
             phone:
-                user.phone || ''
+                user.phone || '',
+         
+            Designation:
+                user.Designation || ''
 
         }])
         .select()
@@ -1579,7 +1586,10 @@ app.get(
                                         user.college_name || '',
 
                                     phone:
-                                        user.phone || ''
+                                        user.phone || '',
+
+                                    Designation:
+                                        user.Designation || ''
 
                                 })
                             );
@@ -1708,6 +1718,11 @@ app.get(
                         phone:
                             String(
                                 row.getCell(8).value || ''
+                            ),
+
+                         Designation:
+                            String(
+                                row.getCell(7).value || ''
                             )
 
                     });
@@ -1807,7 +1822,10 @@ app.get(
 
                         'CollegeName',
 
-                        'Phone'
+                        'Phone',
+
+                        'Designation'
+                    
 
                     ]);
 
@@ -1831,7 +1849,9 @@ app.get(
 
                                 user.college_name || '',
 
-                                user.phone || ''
+                                user.phone || '',
+
+                                user.Designation || ''
 
                             ]);
 
